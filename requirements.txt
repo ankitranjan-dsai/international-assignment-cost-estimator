@@ -1,0 +1,3 @@
+# Django 5.2 is the current long-term-support release (security fixes into 2028)
+# and supports Python 3.10 - 3.13. Developed and tested on Django 5.2.20 / Python 3.12.
+Django>=5.2,<5.3

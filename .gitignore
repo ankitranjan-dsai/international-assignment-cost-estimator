@@ -1,0 +1,37 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python caches and build artefacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Local secrets and configuration (never commit)
+.env
+.env.*
+.local_secret_key
+*.pem
+*.key
+
+# Local databases (the application does not use one, but guard against strays)
+db.sqlite3
+*.sqlite3
+
+# Test and coverage output
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Collected static files
+staticfiles/
+
+# Editor and OS files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.log

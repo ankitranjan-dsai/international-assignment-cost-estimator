@@ -1,0 +1,18 @@
+{% load static %}<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}International Assignment Cost Estimator{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'assignment/styles.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <h1>International Assignment Cost Estimator</h1>
+    <p>Switzerland (Zurich) to United Kingdom (London)</p>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
