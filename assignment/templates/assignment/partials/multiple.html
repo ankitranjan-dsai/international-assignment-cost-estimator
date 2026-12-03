@@ -1,0 +1,8 @@
+{% load formatting %}
+<div class="multiple">
+  <p class="multiple__value">{{ value|multiple }} <span>home pay</span></p>
+  <div class="multiple__bar" role="img" aria-label="Cost multiple {{ value|multiple }} on a scale from 1.0 to 3.0 times home pay">
+    <span style="width: {{ value|bar_percent }}%"></span>
+  </div>
+  <p class="multiple__scale"><span>1.0&times;</span><span>3.0&times;</span></p>
+</div>

@@ -1,5 +1,56 @@
 {% extends "assignment/base.html" %}
-
+{% load formatting %}
+{% block title %}Assignment Cost Estimate | International Assignment Cost Estimator{% endblock %}
 {% block content %}
-<p>Project foundation is in place. The cost calculator is built in the following milestones.</p>
+<div class="layout">
+  <aside class="panel panel--inputs" aria-label="Assignment inputs">
+    <h2>Assignment details</h2>
+    <form method="get" action="{% url 'assignment:cost_estimate' %}" novalidate>
+      <fieldset>
+        <legend>Who and where</legend>
+        {% for field in form %}{% if field.name in "home_country home_city host_country host_city nationality marital_status children months_with_employer start_date end_date" %}{% include "assignment/partials/field.html" %}{% endif %}{% endfor %}
+      </fieldset>
+      <fieldset>
+        <legend>Home pay</legend>
+        {% for field in form %}{% if field.name in "salary_chf bonus_chf fx_rate" %}{% include "assignment/partials/field.html" %}{% endif %}{% endfor %}
+      </fieldset>
+      <fieldset>
+        <legend>Assignment benefits</legend>
+        {% for field in form %}{% if field.name in "monthly_housing_gbp cash_allowance_chf moving_gbp temporary_accommodation_gbp" %}{% include "assignment/partials/field.html" %}{% endif %}{% endfor %}
+      </fieldset>
+      <fieldset>
+        <legend>Tax treatment</legend>
+        {% for field in form %}{% if field.name in "cash_treatment moving_treatment temporary_treatment" %}{% include "assignment/partials/field.html" %}{% endif %}{% endfor %}
+      </fieldset>
+      <fieldset class="field--radio">
+        <legend>{{ form.scenario.label }}</legend>
+        {{ form.scenario }}
+        {% for error in form.scenario.errors %}<p class="field__error" role="alert">{{ error }}</p>{% endfor %}
+      </fieldset>
+      <div class="actions">
+        <button type="submit" name="action" value="calculate" class="button button--primary">Calculate</button>
+        <button type="submit" name="action" value="load" class="button button--secondary" formnovalidate>Load mandatory test case</button>
+        <a class="button button--ghost" href="{% url 'assignment:cost_estimate' %}">Reset</a>
+      </div>
+    </form>
+  </aside>
+
+  <section class="panel panel--results" aria-label="Results" aria-live="polite">
+    {% if error %}
+      <div class="notice notice--error" role="alert"><strong>Check your inputs.</strong> {{ error }}</div>
+    {% endif %}
+
+    {% if estimate %}
+      {% include "assignment/partials/cost_results.html" %}
+    {% elif not error %}
+      <div class="empty-state">
+        <h2>No estimate yet</h2>
+        <p>Enter the assignment details and press <strong>Calculate</strong>, or press
+          <strong>Load mandatory test case</strong> to fill in the standard example and calculate it in one step.</p>
+        <p>The estimate shows the employer cost for Year 1, Year 2 and combined, using tax equalisation:
+          the employee is kept at the tax they would have paid at home, and the employer pays the UK tax.</p>
+      </div>
+    {% endif %}
+  </section>
+</div>
 {% endblock %}

@@ -1,0 +1,47 @@
+{% extends "assignment/base.html" %}
+{% load formatting %}
+{% block title %}Immigration Assessment | International Assignment Cost Estimator{% endblock %}
+{% block content %}
+<div class="layout">
+  <aside class="panel panel--inputs" aria-label="Immigration inputs">
+    <h2>Assignment details</h2>
+    <form method="get" action="{% url 'assignment:immigration' %}" novalidate>
+      <fieldset>
+        <legend>Who and where</legend>
+        {% for field in form %}{% if field.name in "nationality home_country host_country months_with_employer start_date end_date" %}{% include "assignment/partials/field.html" %}{% endif %}{% endfor %}
+      </fieldset>
+      <fieldset>
+        <legend>Pay</legend>
+        {% for field in form %}{% if field.name in "salary_chf fx_rate" %}{% include "assignment/partials/field.html" %}{% endif %}{% endfor %}
+      </fieldset>
+      <fieldset>
+        <legend>Sponsor and options</legend>
+        {% for field in form %}{% if field.name in "sponsor_size priority" %}{% include "assignment/partials/field.html" %}{% endif %}{% endfor %}
+      </fieldset>
+      <div class="actions">
+        <button type="submit" name="action" value="calculate" class="button button--primary">Assess</button>
+        <button type="submit" name="action" value="load" class="button button--secondary" formnovalidate>Load mandatory test case</button>
+        <a class="button button--ghost" href="{% url 'assignment:immigration' %}">Reset</a>
+      </div>
+    </form>
+  </aside>
+
+  <section class="panel panel--results" aria-label="Results" aria-live="polite">
+    {% if error %}
+      <div class="notice notice--error" role="alert"><strong>Check your inputs.</strong> {{ error }}</div>
+    {% endif %}
+
+    {% if assessment %}
+      {% include "assignment/partials/immigration_results.html" %}
+    {% elif not error %}
+      <div class="empty-state">
+        <h2>No assessment yet</h2>
+        <p>Enter the assignment details and press <strong>Assess</strong>, or press
+          <strong>Load mandatory test case</strong> to fill in the standard example and assess it in one step.</p>
+        <p>The assessment covers the work visa route, the cost of immigration for a two-year assignment,
+          business visits, the passport, and what the employer must do.</p>
+      </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

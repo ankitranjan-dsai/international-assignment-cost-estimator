@@ -1,0 +1,118 @@
+{% load formatting %}
+<h2>Employer cost estimate</h2>
+<p class="lede">Tax-equalised cost of a two-year assignment from Zurich to London. Amounts are in pounds sterling.</p>
+
+{% for warning in estimate.warnings %}
+<div class="notice notice--warn" role="note"><strong>Note.</strong> {{ warning }}</div>
+{% endfor %}
+
+<div class="cards">
+  <article class="card">
+    <h3>Year 1</h3>
+    <p class="card__value">{{ estimate.employer_cost.0|gbp }}</p>
+    <p class="card__sub">{{ estimate.years.0.label }}</p>
+    {% include "assignment/partials/multiple.html" with value=estimate.cost_multiple.0 %}
+  </article>
+  <article class="card">
+    <h3>Year 2</h3>
+    <p class="card__value">{{ estimate.employer_cost.1|gbp }}</p>
+    <p class="card__sub">{{ estimate.years.1.label }}</p>
+    {% include "assignment/partials/multiple.html" with value=estimate.cost_multiple.1 %}
+  </article>
+  <article class="card card--total">
+    <h3>Combined</h3>
+    <p class="card__value">{{ estimate.employer_cost.2|gbp }}</p>
+    <p class="card__sub">{{ estimate.employer_cost_chf.2|chf }} at {{ estimate.inputs.fx_rate }}</p>
+    {% include "assignment/partials/multiple.html" with value=estimate.cost_multiple.2 %}
+  </article>
+</div>
+
+<div class="table-wrap">
+<table class="cost-table">
+  <caption class="sr-only">Employer cost by year, in four sections</caption>
+  <thead>
+    <tr><th scope="col">Item</th><th scope="col" class="num">Year 1</th><th scope="col" class="num">Year 2</th><th scope="col" class="num">Combined</th></tr>
+  </thead>
+  {% for section in estimate.sections %}
+  <tbody>
+    <tr class="section-row"><th scope="colgroup" colspan="4">{{ forloop.counter }}. {{ section.title }}
+      <span class="section-effect">{{ section.effect }} the employer cost</span></th></tr>
+    {% for line in section.lines %}
+    <tr>
+      <th scope="row">
+        {{ line.label }}
+        {% if line.classification %}<span class="badge badge--{{ line.tax_class }}">{{ line.classification }}</span>{% endif %}
+        {% if line.note %}<span class="line-note">{{ line.note }}</span>{% endif %}
+      </th>
+      {% if section.key == "deductions" %}
+      <td class="num">{{ line.year1|neg_gbp }}</td><td class="num">{{ line.year2|neg_gbp }}</td><td class="num">{{ line.combined|neg_gbp }}</td>
+      {% else %}
+      <td class="num">{{ line.year1|gbp }}</td><td class="num">{{ line.year2|gbp }}</td><td class="num">{{ line.combined|gbp }}</td>
+      {% endif %}
+    </tr>
+    {% endfor %}
+    <tr class="subtotal-row">
+      <th scope="row">{{ section.total_label }}</th>
+      {% if section.key == "deductions" %}
+      <td class="num">{{ section.year1|neg_gbp }}</td><td class="num">{{ section.year2|neg_gbp }}</td><td class="num">{{ section.combined|neg_gbp }}</td>
+      {% else %}
+      <td class="num">{{ section.year1|gbp }}</td><td class="num">{{ section.year2|gbp }}</td><td class="num">{{ section.combined|gbp }}</td>
+      {% endif %}
+    </tr>
+  </tbody>
+  {% endfor %}
+  <tfoot>
+    <tr class="total-row"><th scope="row">Total employer cost</th>
+      <td class="num">{{ estimate.employer_cost.0|gbp }}</td><td class="num">{{ estimate.employer_cost.1|gbp }}</td><td class="num">{{ estimate.employer_cost.2|gbp }}</td></tr>
+    <tr><th scope="row">Home pay</th>
+      <td class="num">{{ estimate.home_pay.0|gbp }}</td><td class="num">{{ estimate.home_pay.1|gbp }}</td><td class="num">{{ estimate.home_pay.2|gbp }}</td></tr>
+    <tr class="total-row"><th scope="row">Cost multiple (employer cost &divide; home pay)</th>
+      <td class="num">{{ estimate.cost_multiple.0|multiple }}</td><td class="num">{{ estimate.cost_multiple.1|multiple }}</td><td class="num">{{ estimate.cost_multiple.2|multiple }}</td></tr>
+    <tr><th scope="row">Total employer cost in Swiss francs</th>
+      <td class="num">{{ estimate.employer_cost_chf.0|chf }}</td><td class="num">{{ estimate.employer_cost_chf.1|chf }}</td><td class="num">{{ estimate.employer_cost_chf.2|chf }}</td></tr>
+  </tfoot>
+</table>
+</div>
+<p class="formula">Employer cost = home pay + assignment benefits + employer-paid host tax + employer charges &minus; hypothetical deductions.</p>
+
+<h3>Tax classification key</h3>
+<ul class="key">
+  <li><span class="badge badge--taxable">Taxable</span> counted in UK taxable income</li>
+  <li><span class="badge badge--part">Part exempt</span> partly inside the &pound;8,000 relocation limit, the rest taxable</li>
+  <li><span class="badge badge--exempt">Exempt</span> inside the relocation limit</li>
+</ul>
+
+<h3>Which social security applies</h3>
+<p>{{ justification }}</p>
+
+<h3>How each year was worked out</h3>
+{% for year in estimate.years %}
+<details class="workings">
+  <summary>{{ year.label }}, UK tax year {{ year.tax_year }}</summary>
+  <dl>
+    <dt>Salary plus bonus</dt><dd>{{ year.salary_chf|chf }} + {{ year.bonus_chf|chf }} = {{ year.swiss.gross_income|chf }}</dd>
+    <dt>Employee social security (AHV, IV, EO, ALV)</dt><dd>{{ year.social.employee_total|chf }}</dd>
+    <dt>Net salary</dt><dd>{{ year.swiss.net_salary|chf }}</dd>
+    <dt>Professional costs and insurance deductions</dt><dd>{{ year.swiss.professional_costs|chf }}, {{ year.swiss.insurance_zurich|chf }} (Zurich), {{ year.swiss.insurance_federal|chf }} (federal)</dd>
+    <dt>Taxable income, Zurich and federal</dt><dd>{{ year.swiss.taxable_income_zurich|chf }} and {{ year.swiss.taxable_income_federal|chf }}</dd>
+    <dt>Net home pay after hypothetical deductions</dt><dd>{{ year.net_home_pay|gbp }}</dd>
+    <dt>Taxable assignment benefits</dt><dd>{{ year.taxable_benefits|gbp }}</dd>
+    <dt>Income before paying the tax</dt><dd>{{ year.initial_income|gbp }}</dd>
+    <dt>UK tax before gross-up</dt><dd>{{ year.initial_tax|gbp }}</dd>
+    <dt>Tax on tax</dt><dd>{{ year.tax_on_tax|gbp }}</dd>
+    <dt>Total employer-paid UK tax</dt><dd>{{ year.host_tax|gbp }}</dd>
+    <dt>Gross-up check</dt><dd>Solved in {{ year.gross_up.iterations }} steps. Remaining difference {{ year.gross_up.residual|floatformat:8 }}.</dd>
+    <dt>Personal allowance used</dt><dd>{{ year.uk_breakdown.personal_allowance|gbp }}</dd>
+    <dt>Tax at 20%, 40%, 45%</dt><dd>{{ year.uk_breakdown.basic_tax|gbp }}, {{ year.uk_breakdown.higher_tax|gbp }}, {{ year.uk_breakdown.additional_tax|gbp }}</dd>
+  </dl>
+</details>
+{% endfor %}
+
+<h3>Assumptions</h3>
+<ul>{% for item in estimate.assumptions %}<li>{{ item }}</li>{% endfor %}</ul>
+<p class="muted">Immigration costs are on the <a href="{% url 'assignment:immigration' %}">Immigration Assessment</a> tab and are not in this table.</p>
+
+<h3>Official sources</h3>
+<ul class="sources">{% for source in estimate.sources %}
+  <li><span class="source-id">{{ source.id }}</span> <a href="{{ source.url }}" rel="noopener noreferrer" target="_blank">{{ source.title }}</a></li>{% endfor %}
+</ul>

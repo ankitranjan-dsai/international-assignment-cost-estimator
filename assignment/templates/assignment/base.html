@@ -7,12 +7,27 @@
   <link rel="stylesheet" href="{% static 'assignment/styles.css' %}">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to the main content</a>
   <header class="site-header">
-    <h1>International Assignment Cost Estimator</h1>
-    <p>Switzerland (Zurich) to United Kingdom (London)</p>
+    <div class="site-header__inner">
+      <div>
+        <h1>International Assignment Cost Estimator</h1>
+        <p>Switzerland (Zurich) to United Kingdom (London) &middot; two-year assignment</p>
+      </div>
+      <nav class="tabs" aria-label="Estimator sections">
+        <a href="{% url 'assignment:cost_estimate' %}"{% if active_tab == 'cost' %} class="is-active" aria-current="page"{% endif %}>Assignment Cost Estimate</a>
+        <a href="{% url 'assignment:immigration' %}"{% if active_tab == 'immigration' %} class="is-active" aria-current="page"{% endif %}>Immigration Assessment</a>
+      </nav>
+    </div>
   </header>
-  <main>
+  <main id="main">
     {% block content %}{% endblock %}
   </main>
+  <footer class="site-footer">
+    <p><strong>Important.</strong> This tool gives an indicative estimate for planning. It is not tax,
+      legal or immigration advice, and it does not replace advice from a qualified adviser or a decision
+      by HMRC, the Swiss tax authorities or the Home Office. Figures use the rates and fees recorded in the project's source register
+      (<code>docs/research_sources.md</code>) on the dates shown there, and these can change.</p>
+  </footer>
 </body>
 </html>

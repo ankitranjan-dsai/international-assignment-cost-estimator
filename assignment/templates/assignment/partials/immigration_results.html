@@ -1,0 +1,88 @@
+{% load formatting %}
+<h2>Immigration assessment</h2>
+<p class="lede">Route: <strong>{{ assessment.route }}</strong>. {{ assessment.months }}-month assignment, applying from outside the UK.</p>
+
+{% for warning in assessment.warnings %}
+<div class="notice notice--warn" role="note"><strong>Note.</strong> {{ warning }}</div>
+{% endfor %}
+
+<div class="cards">
+  <article class="card"><h3>Required fees</h3><p class="card__value">{{ assessment.required_total|gbp }}</p><p class="card__sub">Visa, health surcharge, certificate, skills charge</p></article>
+  <article class="card"><h3>Employer must pay</h3><p class="card__value">{{ assessment.employer_only_total|gbp }}</p><p class="card__sub">Certificate and skills charge</p></article>
+  <article class="card"><h3>Set by policy</h3><p class="card__value">{{ assessment.policy_dependent_total|gbp }}</p><p class="card__sub">Visa fee and health surcharge</p></article>
+</div>
+
+<h3>Requirements</h3>
+<p class="muted">An indicative check. Items marked &ldquo;To confirm&rdquo; depend on facts only the employer or the Home Office can confirm.</p>
+<ul class="checks">
+  {% for check in assessment.checks %}
+  <li class="check check--{{ check.status }}">
+    <span class="status status--{{ check.status }}">{% if check.status == "met" %}Looks met{% elif check.status == "confirm" %}To confirm{% elif check.status == "not_met" %}Not met{% else %}Good to know{% endif %}</span>
+    <div><strong>{{ check.label }}</strong><p>{{ check.detail }}</p>
+      <p class="refs">{% for source in check.sources %}<a href="{{ source.url }}" rel="noopener noreferrer" target="_blank">{{ source.id }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</p></div>
+  </li>
+  {% endfor %}
+</ul>
+
+<h3>Immigration costs</h3>
+<div class="table-wrap">
+<table class="cost-table">
+  <caption class="sr-only">Immigration costs</caption>
+  <thead><tr><th scope="col">Item</th><th scope="col">Who pays</th><th scope="col" class="num">Amount</th></tr></thead>
+  <tbody>
+    <tr class="section-row"><th scope="colgroup" colspan="3">Required for this assignment</th></tr>
+    {% for line in assessment.required_costs %}
+    <tr><th scope="row">{{ line.label }}<span class="line-note">{{ line.note }}</span>
+      <span class="refs">{% for source in line.sources %}<a href="{{ source.url }}" rel="noopener noreferrer" target="_blank">{{ source.id }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</span></th>
+      <td>{{ line.payer }}</td><td class="num">{{ line.amount|gbp }}</td></tr>
+    {% endfor %}
+    <tr class="subtotal-row"><th scope="row">Total required fees</th><td></td><td class="num">{{ assessment.required_total|gbp }}</td></tr>
+    <tr class="section-row"><th scope="colgroup" colspan="3">Optional or one-off, not in the total</th></tr>
+    {% for line in assessment.optional_costs %}
+    <tr><th scope="row">{{ line.label }}<span class="line-note">{{ line.note }}</span>
+      <span class="refs">{% for source in line.sources %}<a href="{{ source.url }}" rel="noopener noreferrer" target="_blank">{{ source.id }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</span></th>
+      <td>{{ line.payer }}</td><td class="num">{{ line.amount|gbp }}</td></tr>
+    {% endfor %}
+  </tbody>
+  {% if assessment.selected_options_total %}
+  <tfoot><tr class="total-row"><th scope="row">Total including the option you chose</th><td></td><td class="num">{{ assessment.total_with_selected_options|gbp }}</td></tr></tfoot>
+  {% endif %}
+</table>
+</div>
+<p class="muted">Immigration fees are shown here and are not added to the cost table on the first tab. Maintenance funds of &pound;1,270 are evidence the employee must show, not a fee.</p>
+
+<h3>Timeline</h3>
+{% if assessment.timeline_is_illustrative %}<p class="notice notice--warn" role="note"><strong>Illustrative.</strong> The dates have passed or leave too little time, so this shows how the steps line up.</p>{% endif %}
+<ol class="timeline">
+  {% for step in assessment.timeline %}
+  <li><span class="timeline__date">{% if step.when %}{{ step.when|date:"j F Y" }}{% else %}Before applying{% endif %}</span>
+    <div><strong>{{ step.label }}</strong><p>{{ step.detail }}</p>
+    <p class="refs">{% for source in step.sources %}<a href="{{ source.url }}" rel="noopener noreferrer" target="_blank">{{ source.id }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</p></div></li>
+  {% endfor %}
+</ol>
+
+<h3>Visits, ETA and passport</h3>
+<ul class="checks">
+  {% for check in assessment.visits %}
+  <li class="check check--info"><span class="status status--info">Good to know</span>
+    <div><strong>{{ check.label }}</strong><p>{{ check.detail }}</p>
+    <p class="refs">{% for source in check.sources %}<a href="{{ source.url }}" rel="noopener noreferrer" target="_blank">{{ source.id }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</p></div></li>
+  {% endfor %}
+</ul>
+
+<h3>What the employer must do</h3>
+<ul class="checks">
+  {% for check in assessment.employer_duties %}
+  <li class="check check--info"><span class="status status--info">Good to know</span>
+    <div><strong>{{ check.label }}</strong><p>{{ check.detail }}</p>
+    <p class="refs">{% for source in check.sources %}<a href="{{ source.url }}" rel="noopener noreferrer" target="_blank">{{ source.id }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</p></div></li>
+  {% endfor %}
+</ul>
+
+<h3>Assumptions</h3>
+<ul>{% for item in assessment.assumptions %}<li>{{ item }}</li>{% endfor %}</ul>
+
+<h3>Official sources</h3>
+<ul class="sources">{% for source in assessment.sources %}
+  <li><span class="source-id">{{ source.id }}</span> <a href="{{ source.url }}" rel="noopener noreferrer" target="_blank">{{ source.title }}</a></li>{% endfor %}
+</ul>
