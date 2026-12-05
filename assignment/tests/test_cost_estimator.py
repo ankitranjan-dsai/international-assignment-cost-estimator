@@ -40,6 +40,11 @@ class MandatoryCaseTests(SimpleTestCase):
     def test_cost_multiples(self):
         self.assertEqual(self.result.cost_multiple, (D("1.8163"), D("1.6876"), D("1.7520")))
 
+    def test_year_labels_use_no_platform_specific_date_flag(self):
+        # Dates are written without strftime's "%-d", which raises on Windows.
+        self.assertEqual(self.result.years[0].label, "Year 1 (6 Apr 2026 to 5 Apr 2027)")
+        self.assertEqual(self.result.years[1].label, "Year 2 (6 Apr 2027 to 5 Apr 2028)")
+
     def test_home_pay(self):
         self.assertEqual(self.result.home_pay[:2], (D("154545.46"), D("154545.46")))
         self.assertEqual(self.result.home_pay[2], D("309090.92"))

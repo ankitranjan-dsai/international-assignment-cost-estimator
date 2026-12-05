@@ -187,7 +187,11 @@ def _year_workings(inputs: AssignmentInputs, number: int) -> YearWorkings:
     tax_year = _tax_year_label(first_year)
     period_start = date(first_year, 4, 6)
     period_end = date(first_year + 1, 4, 5)
-    label = f"Year {number} ({period_start:%-d %b %Y} to {period_end:%-d %b %Y})"
+    # Day is written from the integer: the "%-d" strftime flag does not exist on Windows.
+    label = (
+        f"Year {number} ({period_start.day} {period_start:%b %Y} "
+        f"to {period_end.day} {period_end:%b %Y})"
+    )
 
     salary_chf = money(inputs.salary_chf)
     bonus_chf = money(inputs.bonus_chf)

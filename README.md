@@ -341,8 +341,8 @@ reading of it, or a design decision. Official domains used: `gov.uk`,
 `estv.admin.ch`, `estv2.admin.ch`, `bsv.admin.ch`, `ahv-iv.ch`,
 `fedlex.data.admin.ch`, `zh.ch` and `stadt-zuerich.ch`.
 
-See [`docs/research_sources.md`](docs/research_sources.md). All 49 URLs returned
-HTTP 200 when checked on 2 December 2026. `scripts/check_source_links.py`
+See [`docs/research_sources.md`](docs/research_sources.md). All 53 URLs returned
+HTTP 200 when checked on 5 December 2026. `scripts/check_source_links.py`
 repeats the check.
 
 ## 21. Material assumptions

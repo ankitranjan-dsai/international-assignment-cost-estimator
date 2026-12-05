@@ -5,9 +5,10 @@ official page it came from, and what we decided where the source leaves room
 for judgement. Nothing in the application should show a rule that is not in
 this file.
 
-- **Retrieved:** 2 December 2026 (all pages and PDFs fetched that day).
-- **Link check:** every URL below returned HTTP 200 when fetched on
-  2 December 2026. `scripts/check_source_links.py` re-checks them on demand.
+- **Retrieved:** 2 December 2026 (pages and PDFs fetched that day), except the
+  entries whose date column says 5 December 2026, which were read on that day.
+- **Link check:** all 53 URLs below returned HTTP 200 when re-checked on
+  5 December 2026. `scripts/check_source_links.py` re-checks them on demand.
 - **Official domains only:** `gov.uk`, `estv.admin.ch`, `estv2.admin.ch`,
   `bsv.admin.ch`, `ahv-iv.ch`, `fedlex.data.admin.ch`, `zh.ch`,
   `stadt-zuerich.ch`.

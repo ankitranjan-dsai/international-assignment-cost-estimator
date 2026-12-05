@@ -70,7 +70,7 @@ expect() { # path, expected status, optional text that must appear
 expect "/" 200
 expect "/?action=load" 200 "541,514.42"
 expect "/immigration/" 200
-expect "/immigration/?action=load" 200 "6,054.00"
+expect "/immigration/?action=load" 200 "6,571.50"
 expect "/does-not-exist/" 404
 
 echo "secret key file created and ignored by git: $(git status --porcelain --ignored | grep -c '^!! .local_secret_key')"

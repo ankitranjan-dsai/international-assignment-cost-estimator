@@ -1,7 +1,8 @@
 # Verification report
 
-This page records what was checked on 2 December 2026, how it was checked, what
-the result was, and what was not checked. Where a check was not done, it says so
+This page records what was checked between 2 and 5 December 2026, how it was
+checked, what the result was, and what was not checked. Each result carries its
+own date. Where a check was not done, it says so
 rather than implying it was.
 
 Related pages: [`research_sources.md`](research_sources.md) (where each rule comes
@@ -10,25 +11,25 @@ are worked out) and [`final_audit.md`](final_audit.md) (the 15-check audit).
 
 ## 1. Automated tests
 
-**How:** `python manage.py test` runs 176 tests. They use Django's
+**How:** `python manage.py test` runs 177 tests. They use Django's
 `SimpleTestCase`, so no database is created.
 
 | Test file | Tests | What it covers |
 |---|---:|---|
 | `test_tax.py` | 37 | UK income tax and the Personal Allowance taper; the Swiss federal tariff, Zurich cantonal and communal tax; AHV, IV, EO and ALV; the supported income range |
-| `test_cost_estimator.py` | 35 | The mandatory case end to end; edited inputs; no double counting; the formula and the cost multiple; the four-section table; combined equals Year 1 plus Year 2 |
+| `test_cost_estimator.py` | 36 | The mandatory case end to end; edited inputs; no double counting; the formula and the cost multiple; the four-section table; combined equals Year 1 plus Year 2 |
 | `test_immigration.py` | 34 | Salary thresholds, fees, the part-year Immigration Health Surcharge, the Skills Charge, the timeline, visit rules, and that fees stay out of the cost table |
 | `test_views.py` | 23 | Both pages through the Django test client: empty state, Load, recalculation, invalid input, the generic error path, no traceback, the disclaimer, official links, no sessions |
 | `test_forms.py` | 20 | Input cleaning, rejected values, the unsupported countries, cities, nationalities and household options, date rules, range edges |
 | `test_benefits.py` | 15 | Benefit classification and the £8,000 aggregate relocation limit, including the pro-rata split |
 | `test_gross_up.py` | 12 | The gross-up against a closed-form answer, the residual, the iteration guard and the non-convergence error |
 
-**Result:** 176 tests, all passing. `python manage.py check` reports no issues.
+**Result:** 177 tests, all passing. `python manage.py check` reports no issues.
 
-The same suite was run four ways: on the working tree; on each rehearsed
-commit snapshot (so every planned commit works on its own); in a fresh clone
-with a new virtual environment (section 5); and again in the audit script. All
-gave 176 passing tests.
+On 5 December 2026, after the last commit, the suite was run on the working tree
+and again by the audit script (`scripts/final_audit.py`, check 11). Both gave 177
+passing tests. The clean-installation run in section 5 was made earlier and
+predates the final commit.
 
 **Limits:** these tests check the code against the rules as recorded in the
 evidence register. They cannot show that the rules themselves are right. That
@@ -78,7 +79,9 @@ deductions are approximations (see section 7).
 **How:** `python scripts/check_source_links.py` requests every official URL in
 the evidence register and reports the HTTP status.
 
-**Result:** on 2 December 2026, 49 of 49 URLs returned HTTP 200.
+**Result:** on 5 December 2026, 53 of 53 URLs returned HTTP 200. The register
+grew from 49 to 53 URLs after the first check on 2 December 2026, when 49 of 49
+passed.
 
 **Limit:** a 200 response shows that the page exists. It does not show that the
 page still says what the register says it says. The register records what was
@@ -99,7 +102,9 @@ requirements.txt` (the only requirement is Django 5.2), then `manage.py check`,
 `DJANGO_SECRET_KEY` were unset so that nothing leaked in from the developer's
 shell.
 
-**Result (2 December 2026, Python 3.12.7):**
+**Result of the rehearsal (2 December 2026, Python 3.12.7).** It was made before
+the Immigration Health Surcharge correction of 5 December, so its immigration
+figures (£6,054.00, £3,165.00 and £2,889.00) no longer match the application:
 
 - installed Django 5.2.20, asgiref 3.13.0 and sqlparse 0.6.1 with no errors;
 - `manage.py check`: no issues;
@@ -113,11 +118,15 @@ shell.
 - the secret key file was created on first run and is ignored by git, and the
   working tree stayed clean.
 
-**Important:** this run was made on a local rehearsal of the final commit history
-and not on the published GitHub repository, because the scheduled commits had
-not been made yet. It shows the final file set installs and runs from nothing. It
-does not replace repeating the check on the published repository after the last
-commit is pushed:
+**Important:** this run was a local rehearsal and not a run on the published
+GitHub repository. It showed that the file set of that day installs and runs from
+nothing. It has **not** been repeated since the surcharge correction. The
+immigration figures the application now shows for the mandatory case are
+£6,571.50 required fees, £3,165.00 payable by the employer and £3,406.50 set by
+policy (checked on 5 December 2026 through Django's test client, which
+`test_views.py` also asserts, not through a live server). `scripts/clean_install_check.sh`
+was updated to expect £6,571.50. Repeat the check on the published repository once
+that change is pushed:
 
 ```bash
 scripts/clean_install_check.sh https://github.com/<owner>/<repository>.git
