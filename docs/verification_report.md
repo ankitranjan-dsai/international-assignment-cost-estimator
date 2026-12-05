@@ -118,15 +118,20 @@ figures (£6,054.00, £3,165.00 and £2,889.00) no longer match the application:
 - the secret key file was created on first run and is ignored by git, and the
   working tree stayed clean.
 
-**Important:** this run was a local rehearsal and not a run on the published
-GitHub repository. It showed that the file set of that day installs and runs from
-nothing. It has **not** been repeated since the surcharge correction. The
-immigration figures the application now shows for the mandatory case are
-£6,571.50 required fees, £3,165.00 payable by the employer and £3,406.50 set by
-policy (checked on 5 December 2026 through Django's test client, which
-`test_views.py` also asserts, not through a live server). `scripts/clean_install_check.sh`
-was updated to expect £6,571.50. Repeat the check on the published repository once
-that change is pushed:
+**Published repository (5 December 2026, Python 3.12.7).** The check was repeated
+on a fresh clone of the published repository at commit `a667938`, with
+`DJANGO_SECRET_KEY` unset:
+
+- installed Django 5.2.20, asgiref 3.13.0 and sqlparse 0.6.1;
+- `manage.py check`: no issues; `manage.py test`: 177 tests, OK;
+- `GET /` and `GET /immigration/` returned 200; `GET /?action=load` showed
+  £541,514.42 and `GET /immigration/?action=load` showed £6,571.50 (£3,165.00
+  payable by the employer, £3,406.50 set by policy);
+- an unknown path returned 404, and the secret key file was created and ignored
+  by git.
+
+The 2 December run above was a local rehearsal and its immigration figures
+predate the surcharge correction. To repeat the published-repository check:
 
 ```bash
 scripts/clean_install_check.sh https://github.com/<owner>/<repository>.git

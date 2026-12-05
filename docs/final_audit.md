@@ -9,31 +9,28 @@ one of four statuses:
 - **OWNER ACTION REQUIRED**: only the project owner can do or confirm it.
 
 No check is marked as passed on an assumption. The audit was first written on
-2 December 2026 and refreshed on 5 December 2026 after the last commit
-(`e284901`). It is **a snapshot, not a final verdict**: check 1 still has to be
-repeated on the published repository once the latest fixes are pushed.
-`scripts/final_audit.py` re-runs everything that a script can decide, so the
+2 December 2026 and refreshed on 5 December 2026 after the last code
+commit (`a667938`). It is **a snapshot, not a final verdict**: only the owner's
+checks (7, 13 and 14) are open. `scripts/final_audit.py` re-runs everything that a script can decide, so the
 picture can be refreshed again.
 
 ## Summary
 
 | Gates (checks 1 to 5) | Status |
 |---|---|
-| 1 Clean installation | **Not yet verified** on the published repository. A rehearsal on 2 December passed but predates the Immigration Health Surcharge correction. |
+| 1 Clean installation | Pass on the published repository (commit `a667938`, 5 December 2026). |
 | 2 Immigration coverage | Pass |
 | 3 Source coverage | Pass |
 | 4 Repository security | Pass: 54 tracked files and 11 commits scanned on 5 December. |
 | 5 Original repository | Pass |
 
-Eleven of the 15 checks pass (2 to 6, 8 to 12 and 15). Check 1 is expected to
-pass once the clean-install check is repeated on the published repository.
-Checks 7, 13 and 14 belong to the owner.
+Twelve of the 15 checks pass (1 to 6, 8 to 12 and 15). Checks 7, 13 and 14 belong to the owner.
 
 ## The 15 checks
 
 | No. | Check | Status | Evidence | Where to look |
 |---|---|---|---|---|
-| 1 | Clean installation | **NOT YET VERIFIED** (earlier rehearsal passed) | On 2 December, in a fresh clone with a new virtual environment, `pip install -r requirements.txt` installed Django 5.2.20 and its two dependencies, `manage.py check` reported no issues, and a live server returned 200 for both pages and the Load buttons. That was a local rehearsal, not the published repository, and it predates the Immigration Health Surcharge correction. The script's expected immigration figure was out of date after that correction (it looked for £6,054.00; the page now shows £6,571.50) and has been updated, but the fix is not yet in the published repository. The check must be repeated once it is pushed. | `scripts/clean_install_check.sh`, [`verification_report.md`](verification_report.md) section 5, README section 7 |
+| 1 | Clean installation | **PASS** | On 5 December 2026, `scripts/clean_install_check.sh` cloned the published repository (commit `a667938`, 54 tracked files) into a new virtual environment with Python 3.12.7. `pip install -r requirements.txt` installed Django 5.2.20, asgiref 3.13.0 and sqlparse 0.6.1. `manage.py check` reported no issues and `manage.py test` ran 177 tests, all OK. A live server returned 200 for `/` and `/immigration/`, 200 for both Load buttons (showing £541,514.42 and £6,571.50) and 404 for an unknown path. The secret key file was created and is ignored by git. | `scripts/clean_install_check.sh`, [`verification_report.md`](verification_report.md) section 5, README section 7 |
 | 2 | Immigration coverage | **PASS** | The Immigration Assessment tab covers the work permit (Senior or Specialist Worker route, salary threshold, fees, Immigration Health Surcharge, Skills Charge and the timeline), a passport requirement, business visits (Electronic Travel Authorisation, Standard Visitor visa and why neither allows the assignment itself), the right-to-work check and sponsor duties. The script found all of these in the live result for the mandatory case: 8 checks, 4 required costs, 4 visit rules and 3 employer duties. | `assignment/services/immigration.py`, `assignment/tests/test_immigration.py` |
 | 3 | Source coverage | **PASS** | All 56 entries in the evidence register carry a URL on an official domain. Every source used in code is in the register. Every rule line on both pages carries a source link (38 lines checked in the mandatory case; the salary and bonus lines are the user's own inputs, not rules). The one exemption is the timeline line "Assignment end", which only repeats the date the user typed and states no rule. | `docs/research_sources.md`, `assignment/services/sources.py`, `assignment/services/immigration_sources.py`, `scripts/final_audit.py` |
 | 4 | Repository security | **PASS** (scope below) | On 5 December, the 54 tracked files and all 11 commits were scanned for private keys, tokens, passwords and secret assignments, for forbidden files (`.env`, key files, databases, the local secret key) and for the value of the local secret key itself. Nothing was found. The Django secret key is read from the environment, or generated into `.local_secret_key`, which `.gitignore` excludes (confirmed with `git check-ignore`). With debug off the key is required. Each scheduled commit ran the secret and forbidden-file scan before it was made. The scan covers committed content only: re-run it after the latest fixes are committed. | `.gitignore`, `config/settings.py`, `scripts/final_audit.py` |
@@ -58,30 +55,24 @@ Checks 7, 13 and 14 belong to the owner.
 | `python scripts/independent_check.py` | Pass: within 4 pence of the application, the difference coming from rounding |
 | `python scripts/check_source_links.py` | 53 of 53 URLs HTTP 200 |
 | `python scripts/final_audit.py --links` (re-run 5 Dec 2026) | 10 of 14 checks PASS, including check 6; check 1 not run; 7, 13 and 14 belong to the owner |
-| Clean install (rehearsal, 2 December, before the surcharge correction) | Pass; not repeated since |
+| Clean install of the published repository (`a667938`, 5 December) | Pass: 177 tests, both pages and both Load buttons return 200 |
 
 ## Remaining issues
 
-1. **Check 1 has not been run on the published repository.** The rehearsal passed
-   but is not the same thing, and it predates the surcharge correction.
-2. **The Windows date label was fixed locally** (`cost_estimator.py` no longer uses
+1. **The Windows date label was fixed** (`cost_estimator.py` no longer uses
    the `%-d` format, which fails on Windows). Windows execution has not been
    tested; the test suite has only been run on macOS.
-3. **The figures are estimates for planning.** No tax adviser or immigration
+2. **The figures are estimates for planning.** No tax adviser or immigration
    lawyer has reviewed them. The limits are listed in
    [`verification_report.md`](verification_report.md) section 7 and in the README.
-4. **Accessibility has been checked in the markup and stylesheet only.** The
+3. **Accessibility has been checked in the markup and stylesheet only.** The
    pages have not been tried with a screen reader or on a phone.
-5. **Fees and thresholds change.** The register records the date each was read.
+4. **Fees and thresholds change.** The register records the date each was read.
    Re-read the official page before relying on a figure in a real case.
 
 ## Corrective actions
 
-1. Commit and push the latest fixes, then run
-   `scripts/clean_install_check.sh <repository URL>` and record the result.
-2. Run `python scripts/final_audit.py --links --clean-install` and update this
-   page with the final status for check 1.
-3. The owner completes README section 23, records the walkthrough, adds its link
+1. The owner completes README section 23, records the walkthrough, adds its link
    to the README and submits before the deadline.
 
 ## How to re-run the machine-checkable parts
