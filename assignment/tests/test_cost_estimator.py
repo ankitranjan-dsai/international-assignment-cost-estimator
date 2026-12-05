@@ -125,6 +125,15 @@ class MandatoryCaseTests(SimpleTestCase):
     def test_24_month_boundary_is_flagged(self):
         self.assertTrue(any("24 months" in w for w in self.result.warnings))
 
+    def test_swiss_cover_is_substantiated_by_the_convention(self):
+        # Article 14(1): "does not exceed 24 months", so exactly 24 months is inside the limit.
+        warning = next(w for w in self.result.warnings if "24 months" in w)
+        self.assertIn("does not exceed 24 months", warning)
+        self.assertNotIn("sits exactly on", warning)
+        ids = {source.id for source in self.result.sources}
+        self.assertTrue({"SS-01", "SS-03", "SS-04", "SS-05"} <= ids)
+        self.assertIn("Article 14(1)", ss.JUSTIFICATION[ss.SCENARIO_PDA1])
+
     def test_sources_are_attached(self):
         self.assertGreater(len(self.result.sources), 10)
         for source in self.result.sources:

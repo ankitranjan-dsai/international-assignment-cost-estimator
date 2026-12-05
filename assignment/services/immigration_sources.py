@@ -1,4 +1,4 @@
-"""Official sources for the immigration assessment (register IM-01 to IM-13, VI-01 to VI-06)."""
+"""Official sources for the immigration assessment (register IM-01 to IM-14, VI-01 to VI-06)."""
 
 from .sources import Source
 
@@ -15,6 +15,7 @@ _ENTRIES = [
     Source("IM-11", "GOV.UK: Healthcare surcharge for part of a year", "https://www.gov.uk/healthcare-immigration-application/how-much-pay"),
     Source("IM-12", "Home Office: when the Immigration Skills Charge is payable", "https://www.gov.uk/government/publications/workers-and-temporary-workers-guidance-for-sponsors-part-2-sponsor-a-worker"),
     Source("IM-13", "GOV.UK: permission length and faster decisions", "https://www.gov.uk/senior-specialist-worker-visa"),
+    Source("IM-14", "Immigration (Health Charge) Order 2015, article 4: amount of the charge", "https://www.legislation.gov.uk/uksi/2015/792/article/4"),
     Source("VI-01", "GOV.UK: Electronic Travel Authorisation (ETA)", "https://www.gov.uk/eta"),
     Source("VI-02", "GOV.UK: Standard Visitor visa", "https://www.gov.uk/standard-visitor"),
     Source("VI-03", "GOV.UK: Visiting the UK as an EU, EEA or Swiss citizen", "https://www.gov.uk/guidance/visiting-the-uk-as-an-eu-eea-or-swiss-citizen"),

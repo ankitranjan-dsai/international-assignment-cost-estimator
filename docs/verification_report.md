@@ -10,25 +10,25 @@ are worked out) and [`final_audit.md`](final_audit.md) (the 15-check audit).
 
 ## 1. Automated tests
 
-**How:** `python manage.py test` runs 174 tests. They use Django's
+**How:** `python manage.py test` runs 176 tests. They use Django's
 `SimpleTestCase`, so no database is created.
 
 | Test file | Tests | What it covers |
 |---|---:|---|
 | `test_tax.py` | 37 | UK income tax and the Personal Allowance taper; the Swiss federal tariff, Zurich cantonal and communal tax; AHV, IV, EO and ALV; the supported income range |
-| `test_cost_estimator.py` | 34 | The mandatory case end to end; edited inputs; no double counting; the formula and the cost multiple; the four-section table; combined equals Year 1 plus Year 2 |
-| `test_immigration.py` | 33 | Salary thresholds, fees, the part-year Immigration Health Surcharge, the Skills Charge, the timeline, visit rules, and that fees stay out of the cost table |
+| `test_cost_estimator.py` | 35 | The mandatory case end to end; edited inputs; no double counting; the formula and the cost multiple; the four-section table; combined equals Year 1 plus Year 2 |
+| `test_immigration.py` | 34 | Salary thresholds, fees, the part-year Immigration Health Surcharge, the Skills Charge, the timeline, visit rules, and that fees stay out of the cost table |
 | `test_views.py` | 23 | Both pages through the Django test client: empty state, Load, recalculation, invalid input, the generic error path, no traceback, the disclaimer, official links, no sessions |
 | `test_forms.py` | 20 | Input cleaning, rejected values, the unsupported countries, cities, nationalities and household options, date rules, range edges |
 | `test_benefits.py` | 15 | Benefit classification and the £8,000 aggregate relocation limit, including the pro-rata split |
 | `test_gross_up.py` | 12 | The gross-up against a closed-form answer, the residual, the iteration guard and the non-convergence error |
 
-**Result:** 174 tests, all passing. `python manage.py check` reports no issues.
+**Result:** 176 tests, all passing. `python manage.py check` reports no issues.
 
 The same suite was run four ways: on the working tree; on each rehearsed
 commit snapshot (so every planned commit works on its own); in a fresh clone
 with a new virtual environment (section 5); and again in the audit script. All
-gave 174 passing tests.
+gave 176 passing tests.
 
 **Limits:** these tests check the code against the rules as recorded in the
 evidence register. They cannot show that the rules themselves are right. That
@@ -103,7 +103,7 @@ shell.
 
 - installed Django 5.2.20, asgiref 3.13.0 and sqlparse 0.6.1 with no errors;
 - `manage.py check`: no issues;
-- `manage.py test`: 174 tests, OK;
+- `manage.py test`: 176 tests, OK;
 - `GET /` returned 200; `GET /?action=load` returned 200 and showed £280,707.62,
   £260,806.80 and £541,514.42;
 - `GET /immigration/` returned 200; `GET /immigration/?action=load` returned 200

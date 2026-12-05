@@ -132,7 +132,7 @@ class ImmigrationPageTests(SimpleTestCase):
 
     def test_load_runs_the_mandatory_case(self):
         response = self.client.get(IMMIGRATION, {"action": "load"})
-        for text in ("£6,054.00", "£3,165.00", "Illustrative", "Looks met"):
+        for text in ("£6,571.50", "£3,165.00", "Illustrative", "Looks met"):
             self.assertContains(response, text)
 
     def test_invalid_input(self):

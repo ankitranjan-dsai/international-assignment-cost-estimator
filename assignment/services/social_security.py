@@ -1,11 +1,19 @@
 """Social security: which country's system applies, and the contributions.
 
-Primary scenario (decision D-04, register SS-01): the employee stays in the Swiss
-system under a PDA1 certificate of coverage, because they are sent from
-Switzerland to the UK by their Swiss employer for up to 2 years. No UK National
-Insurance (Class 1 or Class 1A) is then due. The assignment is exactly 24
-months, so the page flags it as a boundary case that depends on the certificate
-actually being issued.
+Primary scenario (decision D-04, register SS-01, SS-03 to SS-05): the employee
+stays in the Swiss system under a PDA1 certificate of coverage, because they are
+sent from Switzerland to the UK by their Swiss employer for up to 2 years. No UK
+National Insurance (Class 1 or Class 1A) is then due.
+
+Why 24 months qualifies: Article 14(1) of the UK-Switzerland Convention keeps a
+detached worker in the sending State's system when "the anticipated duration of
+such work does not exceed 24 months" and the worker is not sent to replace another
+detached worker. "Does not exceed" includes exactly 24 months. The cover still
+depends on the Swiss institution issuing the certificate (Annex 1, Article 17(2)),
+on the employer ordinarily doing substantial business in Switzerland, and on the
+worker having been in the Swiss system beforehand (at least one month, as an
+indication, per the Joint Administrative Committee). An extension beyond 24 months
+would need an agreed exception under Article 17.
 
 Fallback scenario: if no certificate is issued, UK National Insurance would
 apply instead. The fallback is indicative only, see the notes on each rate.
@@ -86,10 +94,13 @@ def uk_class_1a(benefits_total) -> Decimal:
 JUSTIFICATION = {
     SCENARIO_PDA1: (
         "A Swiss employer sends the employee to its UK subsidiary for a posting expected to last "
-        "no more than 2 years. If the Swiss institution issues a PDA1, the employee pays social "
-        "security in Switzerland only, so there is no UK National Insurance. The assignment runs "
-        "for exactly 24 months, which sits on the limit, so the certificate must be confirmed "
-        "before relying on this."
+        "no more than 24 months. Under Article 14(1) of the UK-Switzerland social security "
+        "Convention the employee then stays in the Swiss system, so there is no UK National "
+        "Insurance, if the Swiss institution issues the PDA1 certificate. 'Does not exceed 24 "
+        "months' includes exactly 24 months, but the cover ends at 24 months unless both countries "
+        "agree an exception, and it depends on the conditions in the sources being met (Swiss "
+        "employer with substantial Swiss activity, cover in Switzerland before the posting, not "
+        "replacing another detached worker). The employer remains liable for the Swiss contributions."
     ),
     SCENARIO_UK_NIC: (
         "Used if no PDA1 is issued. UK employer Class 1 National Insurance (15% above the GBP 5,000 "

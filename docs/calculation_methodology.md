@@ -66,8 +66,20 @@ and CHF 500,000 [D-11].
 ## 5. Swiss social security [SS-01, SW-01 to SW-04, D-04, D-08]
 
 The primary scenario is that Swiss cover continues under a PDA1 certificate. The
-assignment is exactly 24 months, so the page flags that the certificate must be
-confirmed.
+legal basis is Article 14(1) of the UK-Switzerland Convention on Social Security
+Coordination, in force since 1 October 2023 (sources SS-03 and SS-05): a worker
+sent by a Swiss employer that normally operates in Switzerland stays in the Swiss
+system if the anticipated duration of the work "does not exceed 24 months" and the
+worker is not replacing another detached worker. Exactly 24 months therefore
+qualifies. Four things still have to be true, and the page lists them as items to
+confirm (SS-04): the Swiss institution issues the attestation (the PDA1); the
+employer ordinarily does substantial business in Switzerland; the employee was
+covered in Switzerland before the posting (at least one month as an indication);
+and the direct relationship with the Swiss employer continues. Any extension past
+24 months needs an exception agreed by both countries (Article 17). The employer
+stays liable for the Swiss contributions (Article 18). Swiss cover does not remove
+the UK Immigration Health Surcharge, which the Convention leaves in place
+(Article 19).
 
 | Contribution | Rate each side | Basis |
 |---|---:|---|

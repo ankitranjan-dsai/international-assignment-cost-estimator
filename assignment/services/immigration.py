@@ -140,14 +140,7 @@ def add_months(day: date, months: int) -> date:
 
 # ---------------------------------------------------------------- fee rules
 
-def ihs_years(months: int) -> Decimal:
-    """Years of Immigration Health Surcharge for a visa applied for from outside the UK.
-
-    6 months or less is free from outside the UK; more than 6 and up to 12 months
-    is one full year; more than a year and up to 18 months is a year and a half;
-    more than 18 months and up to 24 months is two years (register IM-11).
-    The pattern beyond 24 months is not in our sources, so it is refused.
-    """
+def _check_months(months: int) -> None:
     if months < 1:
         raise ImmigrationError("The assignment must last at least one month.")
     if months > MAX_SUPPORTED_MONTHS:
@@ -155,6 +148,39 @@ def ihs_years(months: int) -> Decimal:
             "This assessment covers assignments of up to 24 months. Use the official "
             "healthcare surcharge calculator for longer stays."
         )
+
+
+def ihs_years(months: int) -> Decimal:
+    """Years of Immigration Health Surcharge for a visa applied for from outside the UK.
+
+    The charge follows the length of the visa, not the length of the certificate.
+    A Senior or Specialist Worker is given the certificate period plus 14 days
+    (register IM-13), so the visa is always a little longer than the assignment.
+    The Immigration (Health Charge) Order 2015, article 4, charges the yearly
+    amount for each full year, then half for a part year of 6 months or less and
+    the full amount for a part year of more than 6 months (register IM-14).
+
+    So a visa of 6 months or less is free from outside the UK (assignments of up
+    to 5 months, because the extra 14 days would take 6 months over the line),
+    and for 6 months or more the whole years count in full and the remaining
+    months plus the extra 14 days count as half a year if the remainder is under
+    6 months, or a full year if it is 6 months or more. A 24-month assignment
+    therefore gives 2 years and 14 days of visa, which is 2.5 years of charge.
+    The pattern beyond 24 months is not in our sources, so it is refused.
+    """
+    _check_months(months)
+    if months < 6:
+        return Decimal("0")
+    whole, remainder = divmod(months, 12)
+    return Decimal(whole) + (Decimal("0.5") if remainder < 6 else Decimal("1"))
+
+
+def ihs_years_certificate_only(months: int) -> Decimal:
+    """Years of charge if the visa ran for exactly the certificate period (no 14 days).
+
+    Used only to show the user how much of the charge comes from the extra 14 days.
+    """
+    _check_months(months)
     if months <= 6:
         return Decimal("0")
     if months <= 12:
@@ -166,6 +192,26 @@ def ihs_years(months: int) -> Decimal:
 
 def ihs_amount(months: int) -> Decimal:
     return money(ihs_years(months) * IHS_PER_YEAR)
+
+
+def _ihs_note(months: int) -> str:
+    years = ihs_years(months)
+    if years == 0:
+        return ("Not payable for a visa of 6 months or less applied for from outside the UK. "
+                "The visa is the certificate period plus 14 days.")
+    text = (f"£{IHS_PER_YEAR:,.0f} a year, charged for {years} years. The charge follows the length of the "
+            "visa, which is the certificate period plus 14 days, and a part year of 6 months or less "
+            "counts as half a year.")
+    base = ihs_years_certificate_only(months)
+    if base != years:
+        text += (f" The 14 days add £{money((years - base) * IHS_PER_YEAR):,.2f}; on the certificate "
+                 f"period alone the charge would be £{ihs_amount_certificate_only(months):,.2f}. "
+                 "Check the amount in the official calculator before paying.")
+    return text
+
+
+def ihs_amount_certificate_only(months: int) -> Decimal:
+    return money(ihs_years_certificate_only(months) * IHS_PER_YEAR)
 
 
 def isc_periods(months: int) -> tuple[int, int]:
@@ -301,13 +347,11 @@ def _costs(inputs: ImmigrationInputs, months: int):
                  "Employer or employee, as company policy decides",
                  "£819 for a stay of up to 3 years.", get_immigration_sources("IM-02")),
     ]
-    years = ihs_years(months)
     required.append(CostLine(
         "ihs", "Immigration Health Surcharge", ihs_amount(months),
         "Employer or employee, as company policy decides",
-        f"£{IHS_PER_YEAR:,.0f} a year for {years} years. The visa is usually granted for the certificate period "
-        "plus 14 days, so check the amount in the official calculator before paying.",
-        get_immigration_sources("IM-03", "IM-11", "IM-13")))
+        _ihs_note(months),
+        get_immigration_sources("IM-03", "IM-11", "IM-13", "IM-14")))
     required.append(CostLine(
         "cos", "Certificate of Sponsorship", money(COS_FEE), "Sponsor (employer)",
         sponsor_note, get_immigration_sources("IM-05", "IM-12")))
@@ -442,10 +486,11 @@ def assess(inputs: ImmigrationInputs) -> ImmigrationAssessment:
             "The dates are in the past or too close to apply in time, so the timeline is illustrative. "
             "It shows how the steps would line up, not a plan that can still be followed."
         )
-    if months >= 24:
+    if ihs_years(months) != ihs_years_certificate_only(months):
         warnings.append(
-            "The assignment is 24 months. The Immigration Health Surcharge is worked out on the visa length, "
-            "which is usually the certificate period plus 14 days. Check the official calculator."
+            "The Immigration Health Surcharge is worked out on the visa length, which is the certificate "
+            "period plus 14 days. For this assignment the extra 14 days add half a year or more to the "
+            "charge. Check the official calculator before paying."
         )
     for check in checks:
         if check.status == NOT_MET:
@@ -459,7 +504,7 @@ def assess(inputs: ImmigrationInputs) -> ImmigrationAssessment:
         "This is an indicative check. The Home Office decides eligibility.",
     )
     source_ids = ["IM-01", "IM-02", "IM-03", "IM-04", "IM-05", "IM-06", "IM-07", "IM-08", "IM-09",
-                  "IM-11", "IM-12", "IM-13", "VI-01", "VI-02", "VI-03", "VI-04", "VI-05", "VI-06"]
+                  "IM-11", "IM-12", "IM-13", "IM-14", "VI-01", "VI-02", "VI-03", "VI-04", "VI-05", "VI-06"]
     return ImmigrationAssessment(
         inputs=inputs, months=months, route="Senior or Specialist Worker (Global Business Mobility)",
         checks=checks, required_costs=required, optional_costs=optional,

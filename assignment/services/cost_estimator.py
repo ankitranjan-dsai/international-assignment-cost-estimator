@@ -302,7 +302,7 @@ def estimate(inputs: AssignmentInputs) -> CostEstimate:
             "swiss_employer_ss", "Swiss employer social security (AHV, IV, EO, ALV)",
             y1.employer_charges["swiss_employer"], y2.employer_charges["swiss_employer"],
             note="Employer share on salary and bonus. Swiss cover continues under a PDA1.",
-            sources=("SS-01", "SW-01", "SW-02", "SW-04")))
+            sources=("SS-01", "SS-03", "SS-04", "SW-01", "SW-02", "SW-04")))
     else:
         charge_lines.append(Line(
             "uk_class_1", "UK employer Class 1 National Insurance (indicative)",
@@ -351,8 +351,9 @@ def estimate(inputs: AssignmentInputs) -> CostEstimate:
     warnings = []
     if months >= 24:
         warnings.append(
-            f"The assignment is {months} months, which sits exactly on the 2-year limit for staying "
-            "in the Swiss system. Confirm that the PDA1 certificate will be issued."
+            f"The assignment is {months} months. Staying in the Swiss system is allowed when the "
+            "anticipated duration does not exceed 24 months, so this is within the limit, but any "
+            "extension would need both countries to agree. Confirm that the PDA1 certificate will be issued."
         )
     if not pda1:
         warnings.append(
@@ -369,7 +370,7 @@ def estimate(inputs: AssignmentInputs) -> CostEstimate:
         "Employment Allowance and the Apprenticeship Levy are not applied.",
     )
     used = {"UK-01", "UK-02", "UK-03", "TE-01", "TE-04", "TE-06", "RL-01", "RL-02", "RL-03", "RL-04",
-            "RL-05", "SS-01", "CH-01", "CH-02", "CH-04", "CH-05", "CH-06", "CH-07", "CH-08",
+            "RL-05", "SS-01", "SS-03", "SS-04", "SS-05", "CH-01", "CH-02", "CH-04", "CH-05", "CH-06", "CH-07", "CH-08",
             "SW-01", "SW-02", "SW-04"}
     if not pda1:
         used |= {"RL-06", "RL-07"}

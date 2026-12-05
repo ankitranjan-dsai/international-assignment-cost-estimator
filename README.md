@@ -285,9 +285,13 @@ the mandatory case Year 1 converges in 32 rounds.
 
 The primary scenario is that **Swiss social security continues** under a PDA1
 certificate, so there is no UK employer National Insurance and no Class 1A on
-the benefits. The assignment is exactly
-24 months, which is on the edge of "up to two years", so the page flags that
-the certificate must be confirmed.
+the benefits. The basis is Article 14(1) of the UK-Switzerland social security
+Convention: work expected to last "no more than 24 months" for a Swiss employer
+that normally operates in Switzerland. Exactly 24 months is inside that limit.
+The page still asks the user to confirm that the PDA1 is issued, that the
+employer has substantial Swiss activity, that the employee was covered in
+Switzerland beforehand and is not replacing another posted worker, and that no
+extension past 24 months is needed (sources SS-03 to SS-05).
 
 Under that scenario the model uses:
 
@@ -312,7 +316,9 @@ The route assessed is **Global Business Mobility: Senior or Specialist Worker**.
   passport and timing. Each check is marked met, to confirm, not met or for
   information.
 - **Fees.** Visa £819 for up to three years from outside the UK (£1,618
-  above); Immigration Health Surcharge £1,035 a year with the part-year rules;
+  above); Immigration Health Surcharge £1,035 a year, worked out on the visa length (the
+  certificate period plus 14 days) with the part-year rule of the Health Charge
+  Order, so £2,587.50 for 24 months;
   Certificate of Sponsorship £525; Immigration Skills Charge by sponsor size and
   length. Optional items (sponsor licence, priority services) are listed but
   not counted in the totals.
@@ -363,7 +369,13 @@ All design decisions are listed in the register (D-01 to D-11).
 - The hypothetical Swiss tax is a statutory calculation for a standard case, not
   a tax assessment. BVG, pillar 3a and commuting costs are not modelled.
 - The primary social security scenario relies on a PDA1 being issued for a
-  period right at the two-year limit.
+  24-month posting, which the Convention allows, and on the conditions listed in
+  section 18 being met. We read the Convention text hosted by the Swiss Federal
+  Social Insurance Office, not the binding Official Compilation.
+- The Immigration Health Surcharge is worked out on the certificate period plus
+  14 days under the Health Charge Order. The official calculator is interactive
+  and was not run, so the page also shows the lower figure for the certificate
+  period alone (£2,070.00) and tells the user to check the calculator.
 - The UK fallback is indicative and leaves out employee National Insurance.
 - Immigration costs that an employer pays may themselves be taxable benefits in
   some cases. That is not modelled.

@@ -24,20 +24,31 @@ def status(result, key):
 class HealthSurchargeTests(SimpleTestCase):
     def test_part_year_rules(self):
         expected = {
-            1: "0", 3: "0", 6: "0",          # up to 6 months: not payable from outside the UK
-            7: "1", 12: "1",                 # over 6 and up to 12 months: one year
-            13: "1.5", 18: "1.5",            # over 12 and up to 18: a year and a half
-            19: "2", 24: "2",                # over 18 and up to 24: two years
+            # The visa is the certificate period plus 14 days (IM-13), and the charge follows
+            # the visa length (IM-14, Order art. 4): a part year of 6 months or less is half a year,
+            # a part year of more than 6 months is a full year.
+            1: "0", 3: "0", 5: "0",          # visa of 6 months or less: not payable from outside the UK
+            6: "1", 11: "1",                 # 6 months + 14 days up to 11 months + 14 days: one year
+            12: "1.5", 17: "1.5",            # 12 months + 14 days: a year and a half
+            18: "2", 23: "2",                # 18 months + 14 days: two years
+            24: "2.5",                       # 24 months + 14 days: two years and a half
         }
         for months, years in expected.items():
             with self.subTest(months=months):
                 self.assertEqual(im.ihs_years(months), D(years))
 
     def test_amounts(self):
-        self.assertEqual(im.ihs_amount(6), D("0.00"))
-        self.assertEqual(im.ihs_amount(12), D("1035.00"))
-        self.assertEqual(im.ihs_amount(18), D("1552.50"))
-        self.assertEqual(im.ihs_amount(24), D("2070.00"))
+        self.assertEqual(im.ihs_amount(5), D("0.00"))
+        self.assertEqual(im.ihs_amount(6), D("1035.00"))
+        self.assertEqual(im.ihs_amount(12), D("1552.50"))
+        self.assertEqual(im.ihs_amount(18), D("2070.00"))
+        self.assertEqual(im.ihs_amount(24), D("2587.50"))
+
+    def test_certificate_only_figures_are_kept_for_comparison(self):
+        # What the charge would be if the visa ended exactly on the certificate date.
+        self.assertEqual(im.ihs_amount_certificate_only(24), D("2070.00"))
+        self.assertEqual(im.ihs_amount_certificate_only(12), D("1035.00"))
+        self.assertEqual(im.ihs_amount(24) - im.ihs_amount_certificate_only(24), D("517.50"))
 
     def test_beyond_24_months_is_refused_not_guessed(self):
         with self.assertRaises(im.ImmigrationError):
@@ -89,12 +100,12 @@ class MandatoryCaseAssessmentTests(SimpleTestCase):
     def test_required_costs(self):
         amounts = {c.key: c.amount for c in self.result.required_costs}
         self.assertEqual(amounts, {
-            "visa_fee": D("819.00"), "ihs": D("2070.00"), "cos": D("525.00"), "isc": D("2640.00")})
+            "visa_fee": D("819.00"), "ihs": D("2587.50"), "cos": D("525.00"), "isc": D("2640.00")})
 
     def test_totals(self):
-        self.assertEqual(self.result.required_total, D("6054.00"))
+        self.assertEqual(self.result.required_total, D("6571.50"))
         self.assertEqual(self.result.employer_only_total, D("3165.00"))
-        self.assertEqual(self.result.policy_dependent_total, D("2889.00"))
+        self.assertEqual(self.result.policy_dependent_total, D("3406.50"))
 
     def test_optional_costs_are_not_added_to_the_required_total(self):
         keys = {c.key for c in self.result.optional_costs}
@@ -105,7 +116,7 @@ class MandatoryCaseAssessmentTests(SimpleTestCase):
     def test_priority_selection_is_added_only_when_chosen(self):
         self.assertEqual(assess(priority=im.PRIORITY_STANDARD).selected_options_total, D("500"))
         self.assertEqual(assess(priority=im.PRIORITY_SUPER).selected_options_total, D("1000"))
-        self.assertEqual(assess(priority=im.PRIORITY_SUPER).total_with_selected_options, D("7054.00"))
+        self.assertEqual(assess(priority=im.PRIORITY_SUPER).total_with_selected_options, D("7571.50"))
 
     def test_skills_charge_is_labelled_as_not_recoverable(self):
         isc = next(c for c in self.result.required_costs if c.key == "isc")
