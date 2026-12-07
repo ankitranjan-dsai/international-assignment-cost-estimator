@@ -10,8 +10,8 @@ one of four statuses:
 
 No check is marked as passed on an assumption. The audit was first written on
 2 December 2026 and refreshed on 5 December 2026 after the last code
-commit (`a667938`). It is **a snapshot, not a final verdict**: only the owner's
-checks (7 and 13) are open. `scripts/final_audit.py` re-runs everything that a script can decide, so the
+commit (`a667938`). It is **a snapshot, not a final verdict**: only check 13
+(submission, the owner's) is open. `scripts/final_audit.py` re-runs everything that a script can decide, so the
 picture can be refreshed again.
 
 ## Summary
@@ -24,7 +24,7 @@ picture can be refreshed again.
 | 4 Repository security | Pass: 54 tracked files and 11 commits scanned on 5 December. |
 | 5 Original repository | Pass |
 
-Thirteen of the 15 checks pass (1 to 6, 8 to 12, 14 and 15). Check 14 passed on 7 December when the walkthrough link was added. Checks 7 and 13 belong to the owner.
+Fourteen of the 15 checks pass (1 to 12, 14 and 15). Checks 7 and 14 passed on 7 December when the owner completed README section 23 and linked the walkthrough. Check 13, the submission itself, belongs to the owner.
 
 ## The 15 checks
 
@@ -36,7 +36,7 @@ Thirteen of the 15 checks pass (1 to 6, 8 to 12, 14 and 15). Check 14 passed on 
 | 4 | Repository security | **PASS** (scope below) | On 5 December, the 54 tracked files and all 11 commits were scanned for private keys, tokens, passwords and secret assignments, for forbidden files (`.env`, key files, databases, the local secret key) and for the value of the local secret key itself. Nothing was found. The Django secret key is read from the environment, or generated into `.local_secret_key`, which `.gitignore` excludes (confirmed with `git check-ignore`). With debug off the key is required. Each scheduled commit ran the secret and forbidden-file scan before it was made. The scan covers committed content only: re-run it after the latest fixes are committed. | `.gitignore`, `config/settings.py`, `scripts/final_audit.py` |
 | 5 | Original repository | **PASS** | Asked of GitHub at audit time: the repository is not a fork, and its first commit is attributed to the owner's GitHub account. | `gh repo view`, run by `scripts/final_audit.py` |
 | 6 | Development history | **PASS** | 11 commits on 4 different days (2, 3, 4 and 5 December 2026), each with its real timestamp; none backdated. The requirement is at least five commits across two days. | `git log`, `scripts/final_audit.py` |
-| 7 | Owner-managed README requirement | **OWNER ACTION REQUIRED** | README section 23 is reserved for the owner and has been left blank on purpose. | `README.md` section 23 |
+| 7 | Owner-managed README requirement | **PASS** | On 7 December 2026 the owner completed README section 23 with the walkthrough link and a personal disclosure of how AI was used in the project. | `README.md` section 23 |
 | 8 | Mandatory test case | **PASS** | "Load mandatory test case" fills every field with the brief's values and produces the four-section table for Year 1, Year 2 and Combined. Employer cost: £280,707.62, £260,806.80 and £541,514.42. Cost multiples: 1.82×, 1.69× and 1.75×. Every value can be edited, and Reset clears the form. | `assignment/services/reference_case.py`, `assignment/tests/test_cost_estimator.py`, [`calculation_methodology.md`](calculation_methodology.md) |
 | 9 | Official sources | **PASS** | On 5 December 2026, 53 of 53 official URLs returned HTTP 200 (49 of 49 on 2 December, before the register grew). They are on gov.uk, the Swiss federal tax, social insurance and legislation sites, the AHV/IV information centre, and the Zurich canton and city sites. | `scripts/check_source_links.py`, [`verification_report.md`](verification_report.md) section 4 |
 | 10 | Technology requirements | **PASS** | Python 3.12 backend with Django 5.2 LTS. The only dependency is Django. | `requirements.txt`, `config/`, `assignment/` |
@@ -72,9 +72,8 @@ Thirteen of the 15 checks pass (1 to 6, 8 to 12, 14 and 15). Check 14 passed on 
 
 ## Corrective actions
 
-1. The walkthrough is recorded and linked (7 December 2026). The owner
-   completes the disclosure in README section 23 and submits before the
-   deadline.
+1. The walkthrough is recorded and linked, and README section 23 is complete
+   (7 December 2026). The owner submits before the deadline.
 
 ## How to re-run the machine-checkable parts
 

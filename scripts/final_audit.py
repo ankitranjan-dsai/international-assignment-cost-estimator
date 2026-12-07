@@ -383,8 +383,13 @@ def main(argv: list[str]) -> int:
     check_4_security()
     check_5_original_repo()
     check_6_history()
-    record(7, "Owner-managed README requirement", OWNER,
-           "README section 23 and the personal disclosure are the owner's to complete")
+    section_23 = (ROOT / "README.md").read_text(encoding="utf-8").split("## 23.", 1)[-1].split("\n---", 1)[0]
+    if "To be completed by the project owner" in section_23 or "### Use of AI" not in section_23:
+        record(7, "Owner-managed README requirement", OWNER,
+               "README section 23 and the personal disclosure are the owner's to complete")
+    else:
+        record(7, "Owner-managed README requirement", PASS,
+               "README section 23 holds the owner's disclosure")
     check_8_mandatory_case()
     check_9_links(run_links)
     check_10_technology()

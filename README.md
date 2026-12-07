@@ -14,9 +14,6 @@ It has two tabs:
 Every tax and immigration rule shown links to an official source. The full
 evidence is in [`docs/research_sources.md`](docs/research_sources.md).
 
-> **Status of this document.** The owner's personal disclosure in section 23 is
-> left for the owner to complete.
-
 ---
 
 ## 1. Project overview
@@ -389,8 +386,22 @@ register.
 
 **Walkthrough video:** [Loom walkthrough (about 7 minutes)](https://www.loom.com/share/21e9b815a1e648e7bd1019963abca7fc)
 
-*To be completed by the project owner.* The owner's personal disclosure belongs
-here and has been left blank on purpose.
+### Use of AI
+
+I used Claude Code to support this project. This included researching tax and
+immigration rules, generating and revising substantial portions of the
+application, identifying coding mistakes, and getting explanations of why
+errors occurred and how to address them.
+
+Django was new to me, so I also used AI to learn about the framework and
+understand how its views, forms, templates and calculation services fit
+together. I used AI assistance to prepare and refine the script and visual
+presentation for my Loom walkthrough.
+
+My use of AI therefore extended beyond research into implementation, debugging
+and presentation preparation. I acknowledge that this exceeds the assessment’s
+research-only AI rule, and I am disclosing it so the extent of assistance is
+clear.
 
 ---
 

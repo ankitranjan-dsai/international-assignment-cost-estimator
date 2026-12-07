@@ -173,6 +173,5 @@ Run by the tests and again through the live server:
   that is worth doing before a demonstration.
 - **No load or security testing.** The application stores nothing and uses GET
   forms only. It is a planning tool, not a hardened public service.
-- **The owner's research disclosure and the final submission** are the
-  owner's to do. They are not part of this report. The Loom walkthrough was
-  recorded on 7 December 2026 and is linked in the README.
+- **The final submission** is the owner's to do. The Loom walkthrough and the
+  owner's disclosure were added to README section 23 on 7 December 2026.
