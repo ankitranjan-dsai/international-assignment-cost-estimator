@@ -14,9 +14,8 @@ It has two tabs:
 Every tax and immigration rule shown links to an official source. The full
 evidence is in [`docs/research_sources.md`](docs/research_sources.md).
 
-> **Status of this document.** The owner's personal sections (project owner
-> information and the walkthrough video link) are left for the owner to
-> complete. See sections 1 and 23.
+> **Status of this document.** The owner's personal disclosure in section 23 is
+> left for the owner to complete.
 
 ---
 
@@ -32,8 +31,7 @@ children, moving from Zurich to London for exactly two UK tax years
 editable, and a **Load mandatory test case** button fills in the standard
 example and calculates it in one step.
 
-**Walkthrough video:** not yet recorded. The owner will add the link here once
-it exists.
+**Walkthrough video:** [Loom walkthrough (about 7 minutes)](https://www.loom.com/share/21e9b815a1e648e7bd1019963abca7fc)
 
 ## 2. Business problem
 
@@ -389,8 +387,10 @@ register.
 
 ## 23. Project owner information
 
-*To be completed by the project owner.* The owner's personal disclosure and the
-walkthrough video link belong here and have been left blank on purpose.
+**Walkthrough video:** [Loom walkthrough (about 7 minutes)](https://www.loom.com/share/21e9b815a1e648e7bd1019963abca7fc)
+
+*To be completed by the project owner.* The owner's personal disclosure belongs
+here and has been left blank on purpose.
 
 ---
 

@@ -391,7 +391,12 @@ def main(argv: list[str]) -> int:
     check_11_tests(skip_tests)
     check_12_error_handling()
     record(13, "Submission deadline", OWNER, "submit before 7 December 2026, 23:59 UK time")
-    record(14, "Personal walkthrough", OWNER, "owner records the 5 to 10 minute Loom and adds the link")
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    loom = re.search(r"https://www\.loom\.com/share/[0-9a-f]+", readme)
+    if loom:
+        record(14, "Personal walkthrough", PASS, f"walkthrough link in README: {loom.group(0)}")
+    else:
+        record(14, "Personal walkthrough", OWNER, "owner records the 5 to 10 minute Loom and adds the link")
     check_15_factual_accuracy(run_links)
 
     for number, name, status, evidence in sorted(RESULTS):

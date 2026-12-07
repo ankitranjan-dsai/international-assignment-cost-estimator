@@ -11,7 +11,7 @@ one of four statuses:
 No check is marked as passed on an assumption. The audit was first written on
 2 December 2026 and refreshed on 5 December 2026 after the last code
 commit (`a667938`). It is **a snapshot, not a final verdict**: only the owner's
-checks (7, 13 and 14) are open. `scripts/final_audit.py` re-runs everything that a script can decide, so the
+checks (7 and 13) are open. `scripts/final_audit.py` re-runs everything that a script can decide, so the
 picture can be refreshed again.
 
 ## Summary
@@ -24,7 +24,7 @@ picture can be refreshed again.
 | 4 Repository security | Pass: 54 tracked files and 11 commits scanned on 5 December. |
 | 5 Original repository | Pass |
 
-Twelve of the 15 checks pass (1 to 6, 8 to 12 and 15). Checks 7, 13 and 14 belong to the owner.
+Thirteen of the 15 checks pass (1 to 6, 8 to 12, 14 and 15). Check 14 passed on 7 December when the walkthrough link was added. Checks 7 and 13 belong to the owner.
 
 ## The 15 checks
 
@@ -43,7 +43,7 @@ Twelve of the 15 checks pass (1 to 6, 8 to 12 and 15). Checks 7, 13 and 14 belon
 | 11 | Automated testing | **PASS** | 177 tests, all passing, in seven files. | `assignment/tests/`, [`verification_report.md`](verification_report.md) section 1 |
 | 12 | Error handling | **PASS** | Seven different malformed submissions (text, an exchange rate of zero, a negative bonus, a blank salary, a bad date, an unsupported number of children, an empty submission) each produced a readable message beside the field, a "need attention" summary and no traceback. An unexpected exception is logged and shows one generic message. | `assignment/forms.py`, `assignment/views.py`, `assignment/tests/test_forms.py`, `assignment/tests/test_views.py` |
 | 13 | Submission deadline | **OWNER ACTION REQUIRED** | The repository and the video must be submitted before 23:59 UK time on 7 December 2026. The internal target of 20:00 on 4 December has passed. | Owner |
-| 14 | Personal walkthrough | **OWNER ACTION REQUIRED** | The owner records the five-to-ten-minute walkthrough. An outline and an interview question bank have been prepared outside the repository. No video exists and the README does not claim one. | Owner |
+| 14 | Personal walkthrough | **PASS** | The owner recorded the walkthrough on Loom. On 7 December 2026 the share link returned HTTP 200 and Loom reported a length of 6 minutes 56 seconds, inside the five-to-ten-minute range. The link is in README sections 1 and 23. | [https://www.loom.com/share/21e9b815a1e648e7bd1019963abca7fc](https://www.loom.com/share/21e9b815a1e648e7bd1019963abca7fc), README sections 1 and 23 |
 | 15 | Factual accuracy | **PASS** | Two kinds of evidence. First, the Swiss federal tariff is matched against all 112 rows of the official table for a single person. Second, each of 13 figures the application relies on (visa fees, the Immigration Health Surcharge, the Certificate of Sponsorship fee, the salary floor and threshold, the Skills Charge, the Electronic Travel Authorisation and visitor visa fees, and three UK tax figures) was found on an official gov.uk page that the register cites (re-run on 5 December 2026: all 13 found, 37 of 37 pages read). | `assignment/tests/federal_rows.py`, `scripts/final_audit.py --links` |
 
 ## Test results at the time of the audit
@@ -72,8 +72,9 @@ Twelve of the 15 checks pass (1 to 6, 8 to 12 and 15). Checks 7, 13 and 14 belon
 
 ## Corrective actions
 
-1. The owner completes README section 23, records the walkthrough, adds its link
-   to the README and submits before the deadline.
+1. The walkthrough is recorded and linked (7 December 2026). The owner
+   completes the disclosure in README section 23 and submits before the
+   deadline.
 
 ## How to re-run the machine-checkable parts
 
